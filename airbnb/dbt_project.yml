@@ -1,0 +1,26 @@
+name: 'airbnb'                 # project name; used in the models: block below
+version: '1.0.0'
+config-version: 2
+
+profile: 'airbnb'              # -> looks up airbnb: in profiles.yml
+
+# where dbt finds things (relative to this file)
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:                 # folders deleted by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+# how models are built, per folder
+models:
+  airbnb:                      # must match name: above
+    +materialized: view        # default: everything is a view
+    dim:
+      +materialized: table     # models/dim/* become tables
+    # src:  (stays view, as in the course)
+    # fct:  usually set per model, e.g. incremental, in the model's config()
