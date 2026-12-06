@@ -1,0 +1,6 @@
+.venv/
+data/
+airbnb/target/
+airbnb/logs/
+airbnb/dbt_packages/
+airbnb/profiles.yml
